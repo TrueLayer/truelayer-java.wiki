@@ -1,5 +1,3 @@
-# HTTP logging
-
 ## Default logs
 
 When `.withHttpLogs()` is used, some default HTTP logs are produced and written to the standard output stream. The current logging setup is based on [_Tinylog_](https://tinylog.org/v2/).

@@ -16,9 +16,8 @@ We adhere to [Semanti Versioning](https://semver.org/) conventions while version
 
 As opposed to the standard tagging/versioning system used for internal services in TrueLayer, on this repository we adopted a different approach based on the project version declared in the library [gradle.properties](https://github.com/TrueLayer/truelayer-java/blob/main/gradle.properties) file. The value in there is considered as the actual value for final versions of the library and as base version for unstable releases. 
 
-### Unstable releases
+### Final releases
 For example if a value of `version=0.4.12` would lead to a final release with the following identifier `com.truelayer:truelayer-java:0.4.12`.
 
-### Final releases
-The same version, when present on a development branch (e.g. one called `jasdk-48`) would lead to the following snapshot release `com.truelayer:truelayer-java:0.4.12-jsdk-48-SNAPSHOT`
-
+### Unstable releases
+The same version, when present on a development branch (e.g. one called `jasdk-48`) would lead to the following snapshot release `com.truelayer:truelayer-java:0.4.12-jsdk-48-SNAPSHOT`.

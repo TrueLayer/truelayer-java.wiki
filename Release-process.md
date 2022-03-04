@@ -1,4 +1,4 @@
-[DRAFT]
+`[DRAFT]`
 
 With this PR we introduced a few conventions in the way we release versions of the Java library, both final and unstable version.
 

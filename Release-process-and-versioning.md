@@ -2,7 +2,7 @@ This page is meant to briefly summarize our release process as well as our versi
 
 ## Release process
 
-Our artifact are published into [Nexus Sonatype OSS repository](https://search.maven.org/artifact/com.truelayer/truelayer-java). 
+Our artifacts are published into [Nexus Sonatype OSS repository](https://search.maven.org/artifact/com.truelayer/truelayer-java). 
 Both final and unstable releases are managed via Github Workflow included in this repository. 
 
 ### Unstable releases

@@ -20,9 +20,11 @@ Below a sample of the default logs:
 
 ## Custom setup
 
-The current logging setup is not really meant to be extended with custom configuration. Nonetheless, it can be partially customized leveraging [_Tinylog_ configuration options](https://tinylog.org/v2/configuration/).
+The current logging setup is not really meant to be extended with custom configuration. Nonetheless, it can be **partially** customized leveraging [_Tinylog_ configuration options](https://tinylog.org/v2/configuration/).
 
 The library default configuration is described on [this properties file](https://github.com/TrueLayer/truelayer-java/blob/main/src/main/resources/tinylog.properties).
+
+Please note that the current log level and message format can't be customized.
 
 ### Logging to a file 
 For instance to redirect the output of the library logs onto a file rather than standard out, you can define the following `tinylog.properties` file into the `resources` directory of your project. 

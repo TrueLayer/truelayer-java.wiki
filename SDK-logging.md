@@ -19,7 +19,7 @@ TRACE: [HTTP|4c212442-0290-4545-b11e-dfbbbbbd361f] --> GET https://api.truelayer
 TRACE: [HTTP|4c212442-0290-4545-b11e-dfbbbbbd361f] <-- 200 GET https://api.truelayer-sandbox.com/payments/a231d68f-e9b5-4739-8fff-d3b81c0546b4 headers=[cf-cache-status=DYNAMIC, cf-ray=6ebdd07e4e387bcd-LAX, content-encoding=gzip, content-type=application/json; charset=utf-8, date=Mon, 14 Mar 2022 14:49:11 GMT, expect-ct=max-age=604800, report-uri="https://report-uri.cloudflare.com/cdn-cgi/beacon/expect-ct", server=cloudflare, strict-transport-security=max-age=63072000; includeSubdomains; preload, tl-trace-id=ce3fc02b428965f2fcd44224334179f5, x-content-type-options=nosniff]
 ```
 
-## Default logging implementation
+## Enabling default logs
 
 The library is equipped with a default logger, based on [_Tinylog_](https://tinylog.org/v2/), that can be enabled by invoking the `.withHttpLogs()` method on the _TrueLayer_ client instance.
 

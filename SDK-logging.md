@@ -49,7 +49,7 @@ writer_tl_java_http.format = {level}: [{tag}|{context: Idempotency-Key}] {messag
 
 The ideal approach for custom logs involves calling a `withHttpLogs(Consumer<String> logConsumer)` method on the _TrueLayer_ client instance.
 
-The above method lets you define a consumer function for log messages. Configuring your existing logging framework should be very easy. With reference to our sample project, you can - for instance - define the following: 
+The above method lets you define a consumer function for log messages. Configuring your existing logging framework should be very easy. With [reference to our sample project](https://github.com/TrueLayer/truelayer-java/blob/main/examples/quarkus-mvc/src/main/java/com/truelayer/quarkusmvc/TrueLayerClientProvider.java#L44), you can - for instance - define the following: 
 
 ```
 return TrueLayerClient.New()
@@ -57,4 +57,5 @@ return TrueLayerClient.New()
   .withHttpLogs(LOG::info)
   .build();
 ```
-                
+
+Though this should be supported by the most known logging framework, we strongly suggest to make sure that your log writing is asynchronous, so that you won't affect the performance of the SDK.

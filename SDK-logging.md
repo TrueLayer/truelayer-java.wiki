@@ -58,4 +58,4 @@ return TrueLayerClient.New()
   .build();
 ```
 
-Though this should be supported by the most known logging framework, we strongly suggest to make sure that your log writing is asynchronous, so that you won't affect the performance of the SDK.
+Though this should be supported by the most known logging framework, we strongly suggest to make sure that your log writing is asynchronous or at least extremely fast, so that you won't affect the performance of the SDK.

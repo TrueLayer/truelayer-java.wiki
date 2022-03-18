@@ -1,4 +1,3 @@
-## Client credentials caching
 The library comes with options for caching client credentials, thus avoiding to call Oauth endpoints on each authenticated API invocation.
 
 ## Default behavior: no cache

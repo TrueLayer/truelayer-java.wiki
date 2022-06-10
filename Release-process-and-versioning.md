@@ -12,7 +12,7 @@ Every push event on a branch that is different from the default one (`main`) lea
 Stable releases are instead created on push event on the default branch, and published to the main Sonatype repository and streamed to Maven Central. 
 
 ## Versioning 
-We adhere to [Semanti Versioning](https://semver.org/) conventions while versioning our library.
+We adhere to [Semantic Versioning](https://semver.org/) conventions while versioning our library.
 
 As opposed to the standard tagging/versioning system used for internal services in TrueLayer, on this repository we adopted a different approach based on the project version declared in the library [gradle.properties](https://github.com/TrueLayer/truelayer-java/blob/main/gradle.properties) file. The value in there is considered as the actual value for final versions of the library and as base version for unstable releases. 
 

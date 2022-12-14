@@ -1,6 +1,6 @@
-## SDK Logs
+## What logs are available 
 
-By default the SDK does not produce any log. Those can be enabled by invoking the `.withHttpLogs(...)` upon client creation. As the name of the method suggests, the only logs produced by the library related to HTTP requests and responses to/from our _Payments_ API.
+By default the library does not produce any log. Those can be enabled by invoking the `.withHttpLogs(...)` upon client creation. As the name of the method suggests, the only logs produced by the library related to HTTP requests and responses to/from our _Payments_ API.
 
 The information logged are safe, that is not including sensitive information. 
 

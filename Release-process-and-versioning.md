@@ -11,6 +11,9 @@ Every push event on a branch that is different from the default one (`main`) lea
 ### Final releases
 Stable releases are instead created on push event on the default branch, and published to the main Sonatype repository and streamed to Maven Central. 
 
+### Skipping releases
+There are times (not so often) where we want to merge into the `main` branch without creating a new library release. This usually happens when  multiple PRs are raised by Dependabot and we want to merge those in one release only. In those circumstances, we can leverage Github `[skip ci]` command on squash commits at PR merge time. [Read more](https://github.blog/changelog/2021-02-08-github-actions-skip-pull-request-and-push-workflows-with-skip-ci/).
+
 ## Versioning 
 We adhere to [Semantic Versioning](https://semver.org/) conventions while versioning our library.
 

@@ -22,22 +22,36 @@ TrueLayerClient client = TrueLayerClient.New()
 
 By default the library uses a very minimal set of scopes, which are specific to the features of the library that you're using. For instance, when using `/payments` or `/merchant-accounts` endpoints, the library uses a single payments scope, whereas when interacting with `/mandates/*` endpoints a `recurring_payments:sweeping` scope is used.
 
-Using specific scopes naturally mitigates the risk of improper/undesired token reuse, but [if caching is enabled](https://github.com/TrueLayer/truelayer-java/wiki/Client-credentials-caching) it affects the number of token that the library caches, and you need to be aware of this especially if you have provided a custom cache implementation that implements the [`ICredentialsCache`](https://github.com/TrueLayer/truelayer-java/blob/main/src/main/java/com/truelayer/java/http/auth/cache/ICredentialsCache.java) interface
+Using specific scopes naturally mitigates the risk of improper/undesired token reuse, but [if caching is enabled](https://github.com/TrueLayer/truelayer-java/wiki/Client-credentials-caching) it affects the number of token that the library caches, and you need to be aware of this if you have provided a custom implementation for the [`ICredentialsCache`](https://github.com/TrueLayer/truelayer-java/blob/main/src/main/java/com/truelayer/java/http/auth/cache/ICredentialsCache.java) interface.
 
 ## Client credentials token caching
 
 To get up to speed with the caching capabilities offered by the library, see [this page](https://github.com/TrueLayer/truelayer-java/wiki/Client-credentials-caching).
 
-Starting from version `10.0.0` (link) of the library, caching takes into account scopes as well, as the library might need to cache multiple tokens at the time (all related to the same client, but associated to different scopes). 
+Starting from version [`10.0.0`](https://github.com/TrueLayer/truelayer-java/releases/tag/10.0.0) of the library, caching takes into account scopes as well, as the library might need to cache multiple tokens at the time (all related to the same client, but associated with different scopes). 
 
 This new way of caching is particularly relevant if you have a custom [`ICredentialsCache`](https://github.com/TrueLayer/truelayer-java/blob/main/src/main/java/com/truelayer/java/http/auth/cache/ICredentialsCache.java) implementation: your cached tokens are different if the underlying used scopes are different, and your cache key retrieval mechanism needs to take this into account.
 
 # Customisations
 
+The default library behaviour can be customised to some extent.
+
 ## Custom caching
 
-The suggested approach... TODO
+It's possible to specify a [custom cache implementation](https://github.com/TrueLayer/truelayer-java/wiki/Client-credentials-caching#specifying-a-custom-cache-storage), if the default in-memory cache does not really fit your use case. 
 
-## global Oauth scopes
+## Global Oauth scopes
 
-TODO
+You can override the default scopes used by the library by specifying custom global scopes: 
+
+```
+
+```
+
+As of today, this feature helps when: 
+- you want to interact with our APIs with different scopes: for instance you want to opt-in for Commercial VRP and use the `recurring_payments:commercial` scope when interacting with mandates endpoint.
+- you want to manage only one single cached access token ([This requires custom caching to be enabled](https://github.com/TrueLayer/truelayer-java/wiki/Client-credentials-caching#specifying-a-custom-cache-storage))
+
+As the name of the feature suggests, these scopes are applied to all authenticated requests! 
+
+TBF

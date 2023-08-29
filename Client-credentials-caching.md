@@ -8,7 +8,7 @@ By default, the library does not cache any token. To enable the caching feature 
 
 To enable the default in memory cache it's enough to invoke the `withCredentialsCaching()` on the client builder instance.
 
-```
+```java
 TrueLayerClientBuilder sut = new TrueLayerClientBuilder()
   .clientCredentials(getClientCredentials())
   .signingOptions(getSigningOptions())
@@ -20,10 +20,12 @@ TrueLayerClientBuilder sut = new TrueLayerClientBuilder()
 
 To define a custom cache storage you can provide an implementation of the ICredentialsCache interface: 
 
-```
+```java
 TrueLayerClientBuilder sut = new TrueLayerClientBuilder()
   .clientCredentials(getClientCredentials())
   .signingOptions(getSigningOptions())
   .withHttpLogs()
   .withCredentialsCaching(MyCustomCacheImpl);
 ```
+
+You need to provide a custom cache implementation of the [ICredentialsCache](https://github.com/TrueLayer/truelayer-java/blob/main/src/main/java/com/truelayer/java/http/auth/cache/ICredentialsCache.java) interface.

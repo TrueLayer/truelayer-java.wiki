@@ -4,7 +4,7 @@ This wiki entry is meant to give some more context on how Oauth tokens are actua
 
 The main purpose of our library is to let users integrate easily with our APIs. As such, the library is designed so that you don't have to care about authenticating requests. All you have to do is configuring your client credentials and your [signing options](https://docs.truelayer.com/docs/quickstart-make-a-payment#prepare-keys-and-install-insomnia):
 
-```
+```java
 TrueLayerClient client = TrueLayerClient.New()
         .clientCredentials(
                 ClientCredentials.builder()
@@ -44,7 +44,7 @@ It's possible to specify a [custom cache implementation](https://github.com/True
 
 You can override the default scopes used by the library by specifying custom global scopes: 
 
-```
+```java
 TrueLayerClient.New()
       .clientCredentials(getClientCredentials())
       .signingOptions(TestUtils.getSigningOptions())
@@ -54,8 +54,6 @@ TrueLayerClient.New()
 
 As of today, this feature helps when: 
 - you want to interact with our APIs with different scopes: for instance you want to opt-in for Commercial VRP and use the `recurring_payments:commercial` scope when interacting with mandates endpoint.
-- you want to manage only one single cached access token ([This requires custom caching to be enabled](https://github.com/TrueLayer/truelayer-java/wiki/Client-credentials-caching#specifying-a-custom-cache-storage))
+- you want to manage **only one** single cached access token ([This requires custom caching to be enabled](https://github.com/TrueLayer/truelayer-java/wiki/Client-credentials-caching#specifying-a-custom-cache-storage))
 
-As the name of the feature suggests, these scopes are applied to all authenticated requests! 
-
-TBF
+As the name of the feature suggests, these scopes are applied to all authenticated requests!

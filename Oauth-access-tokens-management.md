@@ -45,7 +45,11 @@ It's possible to specify a [custom cache implementation](https://github.com/True
 You can override the default scopes used by the library by specifying custom global scopes: 
 
 ```
-
+TrueLayerClient.New()
+      .clientCredentials(getClientCredentials())
+      .signingOptions(TestUtils.getSigningOptions())
+      .withGlobalScopes(RequestScopes.builder().scopes(CUSTOM_SCOPES).build())
+      .build();
 ```
 
 As of today, this feature helps when: 

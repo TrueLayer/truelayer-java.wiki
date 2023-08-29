@@ -51,7 +51,7 @@ The ideal approach for custom logs involves calling a `withHttpLogs(Consumer<Str
 
 The above method lets you define a consumer function for log messages. Configuring your existing logging framework should be very easy. With [reference to our sample project](https://github.com/TrueLayer/truelayer-java/blob/main/examples/quarkus-mvc/src/main/java/com/truelayer/quarkusmvc/TrueLayerClientProvider.java#L44), you can - for instance - define the following: 
 
-```
+```java
 TrueLayerClient.New()
   ...
   .withHttpLogs(LOG::info)

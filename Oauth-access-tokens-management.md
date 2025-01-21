@@ -28,10 +28,6 @@ Using specific scopes naturally mitigates the risk of improper/undesired token r
 
 To get up to speed with the caching capabilities offered by the library, see [this page](https://github.com/TrueLayer/truelayer-java/wiki/Client-credentials-caching).
 
-Starting from version [`10.0.0`](https://github.com/TrueLayer/truelayer-java/releases/tag/10.0.0) of the library, caching takes into account scopes as well, as the library might need to cache multiple tokens at the time (all related to the same client, but associated with different scopes). 
-
-This new way of caching is particularly relevant if you have a custom [`ICredentialsCache`](https://github.com/TrueLayer/truelayer-java/blob/main/src/main/java/com/truelayer/java/http/auth/cache/ICredentialsCache.java) implementation: your cached tokens are different if the underlying used scopes are different, and your cache key retrieval mechanism needs to take this into account.
-
 # Customisations
 
 The default library behaviour can be customised to some extent.
